@@ -112,6 +112,19 @@ the editor shows the picture; players' maps are the game's own.
 Settings changed in the editor's Settings tab are saved on the server and win
 over the config.
 
+## Other Phantom scripts
+
+None of them is needed. This one works on its own, and works with the others
+when they are on the same server. `phantom_scripts` at the top of the config has
+a yes or no for each:
+
+| Script | What you get together |
+|---|---|
+| `inventory` | A GPS item. It can be required (`gps.needed`) |
+| `doorlock` | Its lockpick alerts say the nearest postal |
+
+`true` works with it when it runs, `false` ignores it. Start order doesn't matter.
+
 ## For other scripts
 
 ```lua
@@ -122,7 +135,7 @@ call("phantompostal", "zone_at", x, y)         --> the region's name, or nil
 
 ## Testing status
 
-v2.1.0.
+v2.1.1.
 
 **Checked:**
 
@@ -149,6 +162,7 @@ F9/console errors and they'll get fixed.
 
 ## Changelog
 
+- **v2.1.1.** A yes or no for each other Phantom script (`phantom_scripts`).
 - **v2.1.0.** The GPS item for Phantom Inventory. The HUD steps aside while the
   inventory is open.
 - **v2.0.0.**

@@ -3,6 +3,13 @@
 -- game with /postaleditor (admins), not here.
 -- Created by BlckPhantom
 Config = {
+    -- Other Phantom scripts. None is needed, this one works on its own.
+    -- true: work with it when it's on the server. false: ignore it.
+    phantom_scripts = {
+        inventory = true,    -- a GPS item (see `gps` below)
+        doorlock = true,     -- its lockpick alerts may ask for a postal
+    },
+
     -- Small HUD top-right showing nearest postal, distance and zone.
     dial_default = true,
     -- "phantom" = the radar HUD: postals around you, your heading,

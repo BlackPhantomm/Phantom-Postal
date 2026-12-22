@@ -232,7 +232,8 @@ local function client_settings()
         zone_banner = setting("zone_banner"),
         gps_route = cfg.gps_route ~= false,
         text = cfg.text or {},
-        need_gps = type(cfg.gps) == "table" and cfg.gps.item ~= nil and cfg.gps.needed == true,
+        need_gps = type(cfg.gps) == "table" and cfg.gps.item ~= nil and cfg.gps.needed == true
+            and not (type(cfg.phantom_scripts) == "table" and cfg.phantom_scripts.inventory == false),
     }
 end
 
@@ -241,7 +242,9 @@ end
 ----------------------------------------------------------------------
 
 local INV = "phantominventory"
-local GPS = type(cfg.gps) == "table" and cfg.gps.item and cfg.gps or nil
+-- No GPS item at all with the inventory switched off in the config.
+local WITH = type(cfg.phantom_scripts) == "table" and cfg.phantom_scripts or {}
+local GPS = WITH.inventory ~= false and type(cfg.gps) == "table" and cfg.gps.item and cfg.gps or nil
 local told_gps = {}       -- source -> what their game was last told
 
 local function has_gps(source)
@@ -1259,6 +1262,20 @@ end, { help = "Phantom Postal commands" })
 -- Exports for other resources
 ----------------------------------------------------------------------
 
+-- Functions for other scripts answer a Phantom script that is switched off
+-- in the config as if this one wasn't running.
+local OFF = {}
+for name, on_ in pairs(type(cfg.phantom_scripts) == "table" and cfg.phantom_scripts or {}) do
+    if on_ == false then OFF["phantom" .. tostring(name)] = true end
+end
+local provide_to_all = provide
+local function provide(name, fn)
+    provide_to_all(name, function(...)
+        if invoking and OFF[invoking() or ""] then return nil, "off" end
+        return fn(...)
+    end)
+end
+
 provide("postal_coords", function(code)
     local p = find(tonumber(code))
     if not p then return nil end
@@ -1319,5 +1336,5 @@ if GPS then
     end
 end
 
-log_console("Phantom Postal v2.1.0 ready. Created by BlckPhantom. " .. #postals .. " postal code(s), "
+log_console("Phantom Postal v2.1.1 ready. Created by BlckPhantom. " .. #postals .. " postal code(s), "
     .. #zones .. " zone(s), " .. #blips .. " blip(s)")
